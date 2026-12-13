@@ -1,0 +1,12 @@
+textstat==0.7.13
+spacy==3.8.18
+statsmodels==0.15.0
+pandas
+numpy
+scipy
+datasets
+requests
+boto3
+httpx
+tenacity
+pytest
