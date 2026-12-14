@@ -10,9 +10,9 @@ import pandas as pd
 from src.analysis import (
     prepare_cell_data,
     fit_regression,
-    test_h1_brevity,
-    test_h2_readability,
-    test_h3_correctness,
+    h1_brevity,
+    h2_readability,
+    h3_correctness,
     apply_holm_correction,
     career_validation_icc,
     software_validation_kappa,
@@ -77,7 +77,7 @@ def test_h1_structure():
     df = _make_cell_df()
     df["log_chars"] = np.log(df["characters"])
     fit = fit_regression(df, "log_chars")
-    result = test_h1_brevity(fit)
+    result = h1_brevity(fit)
     assert "b1" in result
     assert "b2" in result
     assert "hypothesis_pvalue" in result
@@ -87,7 +87,7 @@ def test_h1_structure():
 def test_h2_structure():
     df = _make_cell_df()
     fit = fit_regression(df, "fk_grade")
-    result = test_h2_readability(fit)
+    result = h2_readability(fit)
     assert "b2" in result
     assert "b2_minus_b1" in result
     assert "hypothesis_pvalue" in result
@@ -96,7 +96,7 @@ def test_h2_structure():
 def test_h3_structure():
     df = _make_cell_df()
     fit = fit_regression(df, "correctness")
-    result = test_h3_correctness(fit)
+    result = h3_correctness(fit)
     assert "b2" in result
     assert "b2_minus_b1" in result
     assert result["b2"]["verdict"] in ("non_inferior", "inferior", "inconclusive")

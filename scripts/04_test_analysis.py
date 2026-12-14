@@ -13,9 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.analysis import (
     prepare_cell_data,
     fit_regression,
-    test_h1_brevity,
-    test_h2_readability,
-    test_h3_correctness,
+    h1_brevity,
+    h2_readability,
+    h3_correctness,
     apply_holm_correction,
     run_confirmatory_analysis,
 )

@@ -57,7 +57,7 @@ def fit_regression(cell_df: pd.DataFrame, y_col: str) -> sm.regression.linear_mo
     return fit
 
 
-def test_h1_brevity(fit) -> dict:
+def h1_brevity(fit) -> dict:
     """H1 (Brevity): b1 < 0 and b2 < 0 on log characters.
 
     Both must be significant with correct sign (two-tailed tests).
@@ -86,7 +86,7 @@ def test_h1_brevity(fit) -> dict:
     return results
 
 
-def test_h2_readability(fit) -> dict:
+def h2_readability(fit) -> dict:
     """H2 (Readability): b2 < 0 and (b2 - b1) < 0 on FK grade.
 
     Both must be significant with correct sign (two-tailed tests).
@@ -107,8 +107,8 @@ def test_h2_readability(fit) -> dict:
 
     # Part 2: b2 - b1 < 0
     contrast = fit.t_test("cond_S2 - cond_S1 = 0")
-    coef_diff = float(contrast.effect[0])
-    pval_diff = float(contrast.pvalue[0])
+    coef_diff = float(np.squeeze(contrast.effect))
+    pval_diff = float(np.squeeze(contrast.pvalue))
     ci_diff = contrast.conf_int(alpha=0.05)[0]
     results["b2_minus_b1"] = {
         "coef": coef_diff,
@@ -125,7 +125,7 @@ def test_h2_readability(fit) -> dict:
     return results
 
 
-def test_h3_correctness(fit) -> dict:
+def h3_correctness(fit) -> dict:
     """H3 (Correctness): non-inferiority of b2 and (b2 - b1).
 
     Each part: lower bound of 95% CI > -NONINF_MARGIN.
@@ -140,7 +140,7 @@ def test_h3_correctness(fit) -> dict:
 
     # Part 2: b2 - b1 (concise/simplified vs concise)
     contrast = fit.t_test("cond_S2 - cond_S1 = 0")
-    coef_diff = float(contrast.effect[0])
+    coef_diff = float(np.squeeze(contrast.effect))
     ci_diff = contrast.conf_int(alpha=0.05)[0]
     results["b2_minus_b1"] = _noninf_verdict(
         coef_diff, float(ci_diff[0]), float(ci_diff[1])
@@ -222,9 +222,9 @@ def run_confirmatory_analysis(cell_df: pd.DataFrame) -> dict:
     fit_correctness = fit_regression(cell_df, "correctness")
 
     # Test hypotheses
-    h1 = test_h1_brevity(fit_brevity)
-    h2 = test_h2_readability(fit_readability)
-    h3 = test_h3_correctness(fit_correctness)
+    h1 = h1_brevity(fit_brevity)
+    h2 = h2_readability(fit_readability)
+    h3 = h3_correctness(fit_correctness)
 
     # Holm correction
     holm = apply_holm_correction(h1, h2)
@@ -252,7 +252,7 @@ def career_validation_icc(judge_scores: list[float], expert_scores: list[float])
 
     # ICC(2,1): two-way random, single measures
     n = len(judge)
-    data = pd.DataFrame({"target": range(n), "rater": ["judge"] * n + ["expert"] * n,
+    data = pd.DataFrame({"target": list(range(n)) * 2, "rater": ["judge"] * n + ["expert"] * n,
                           "score": np.concatenate([judge, expert])})
     # Simple ICC(2,1) calculation
     grand_mean = data["score"].mean()

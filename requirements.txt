@@ -4,7 +4,6 @@ statsmodels==0.15.0
 pandas
 numpy
 scipy
-datasets
 requests
 boto3
 httpx

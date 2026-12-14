@@ -33,8 +33,8 @@ STYLE_TEST_PER_SECTION = 20  # 3 sections = 60
 # CareerNet sections
 CAREERNET_SECTIONS = ["general/reskilling", "computer science", "allied health"]
 
-# HealthBench themes (6 themes, excluding health-data-tasks)
-HEALTHBENCH_EXCLUDED_THEMES = ["health-data-tasks"]
+# HealthBench themes (6 themes, excluding health_data_tasks)
+HEALTHBENCH_EXCLUDED_THEMES = ["health_data_tasks"]
 
 # CRScore languages
 CRSCORE_LANGUAGES = ["python", "java", "javascript"]
